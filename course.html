@@ -13,7 +13,14 @@
 <style>
 .ticks{margin:0;padding-left:20px;display:grid;gap:6px;color:var(--soft);font-size:15px}
 .course-price{max-width:720px;margin:0 auto;text-align:center;justify-items:center}
-.course-price .actions{width:100%;max-width:560px}
+.price-grid{max-width:860px;margin:0 auto}
+.price-card{gap:12px}
+.price-card .ticks{color:var(--brand-deep-navy)}
+.price-card .btn{margin-top:6px;justify-self:stretch}
+.price{margin:6px 0 0;color:var(--brand-deep-navy);font-size:18px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.price b{font-size:40px;font-weight:600;line-height:1}
+.price .tag{font-size:13px;font-weight:500;background:var(--brand-deep-navy);color:var(--brand-off-white);padding:3px 10px;border-radius:999px;align-self:center}
+.price-full{margin:0;color:var(--brand-deep-navy);font-size:15px;opacity:.75}
 </style>
 </head>
 <body>
@@ -88,39 +95,56 @@
     <div class="wrap">
       <div class="sec-head">
         <span class="eyebrow th">เรียนอะไรบ้าง</span>
-        <h2>3 ช่วง จาก<span style="white-space:nowrap">รู้จักตัวเอง</span> สู่การโพสต์จริง</h2>
+        <h2>4 บทเรียน จาก<span style="white-space:nowrap">คิดคอนเทนต์</span> สู่การออกหน้ากล้อง</h2>
       </div>
-      <div class="grid grid-3">
+      <div class="grid grid-4">
         <article class="card c-off">
-          <span class="num">PART 1</span><h3>Discover → Plan</h3>
-          <ul class="ticks"><li>เข้าใจดาวประจำตัวและจุดแข็งของคุณ</li><li>รู้จักกลุ่มเป้าหมาย</li><li>เลือกแนวทางแบรนด์และแพลตฟอร์ม</li></ul>
+          <span class="num th">บทที่1</span><h3>Content</h3>
+          <p>คิดและวางคอนเทนต์ในแบบที่เป็นคุณ</p>
         </article>
         <article class="card c-off">
-          <span class="num">PART 2</span><h3>Create → Produce</h3>
-          <ul class="ticks"><li>ใช้ AI ช่วยคิดและร่างคอนเทนต์</li><li>ทำภาพประกอบและกราฟิก</li><li>ตัดต่อวิดีโอด้วย AI</li></ul>
+          <span class="num th">บทที่2</span><h3>AI Skills</h3>
+          <p>หาเครื่องมือ AI ที่เหมาะกับงาน พร้อมคู่มือการใช้</p>
         </article>
         <article class="card c-off">
-          <span class="num">PART 3</span><h3>Present → Grow</h3>
-          <ul class="ticks"><li>เทคนิคออกหน้ากล้อง</li><li>วางแผนโพสต์ต่อเนื่อง</li><li>ทดลอง วัดผล และปรับต่อ</li></ul>
+          <span class="num th">บทที่3</span><h3>ตัดต่อ + กราฟิก ด้วย AI</h3>
+          <p>ทำภาพและตัดต่อวิดีโอ โดยมี AI เป็นผู้ช่วย</p>
+        </article>
+        <article class="card c-off">
+          <span class="num th">บทที่4</span><h3>การออกหน้ากล้อง</h3>
+          <p>ออกหน้ากล้องอย่างมั่นใจและเป็นธรรมชาติ</p>
         </article>
       </div>
-      <p class="lead" style="margin-top:18px;color:var(--brand-deep-navy)">ทุกช่วงมี Workbook และ Action Plan ให้ลงมือทำตามได้ทันที</p>
     </div>
   </section>
 
-  <!-- 5. ราคาและการสมัคร (ราคายังไม่ล็อก) -->
+  <!-- 5. ราคาและการสมัคร (ราคาจากผู้ใช้ 2026-12-19 · ยังไม่มีระบบชำระเงิน: สมัครผ่าน LINE) -->
   <section class="s-navy stars">
     <div class="wrap">
       <div class="sec-head course-price">
         <span class="eyebrow th">ราคาและการสมัคร</span>
-        <h2>เปิดรับสมัครเร็ว ๆ นี้</h2>
-        <p class="lead">ราคา รอบเรียน และรายละเอียดการสมัคร จะแจ้งให้ทราบเร็ว ๆ นี้ ทักมาสอบถามหรือจองสิทธิ์ก่อนได้ทาง LINE</p>
-        <div class="actions">
-          <span data-line="สอบถาม / จองสิทธิ์ทาง LINE" data-track="cta_course" class="btn btn-gold"></span>
-          <a class="btn btn-line" href="quiz.html">ทำแบบประเมินฟรี</a>
-        </div>
-        <p class="small" style="color:var(--soft)">ซื้อคอร์สได้โดยไม่ต้องทำ Coaching · ทั้งสองทางเลือกแยกจากกัน</p>
+        <h2>เลือกแพ็กเกจที่เหมาะกับคุณ</h2>
+        <p class="lead">ทั้งสองแพ็กเกจได้รับผลวิเคราะห์เชิงลึก และเรียนคอร์สออนไลน์ครบ 4 บทเรียน</p>
       </div>
+      <div class="grid grid-2 price-grid">
+        <article class="card c-lgold price-card">
+          <span class="num th">ลงมือทำเอง</span>
+          <h3>คอร์สออนไลน์</h3>
+          <ul class="ticks"><li>ผลวิเคราะห์เชิงลึก</li><li>คอร์สออนไลน์ 4 บทเรียน</li></ul>
+          <p class="price"><span class="tag">Early Bird</span><b>1,290</b> บาท</p>
+          <p class="price-full">ราคาปกติ <s>1,590</s> บาท</p>
+          <span data-line="สมัครแพ็กเกจนี้ทาง LINE" data-track="cta_course" class="btn btn-line"></span>
+        </article>
+        <article class="card c-gold price-card">
+          <span class="num th">แนะนำ · มีโค้ชช่วย</span>
+          <h3>Coaching + คอร์สออนไลน์</h3>
+          <ul class="ticks"><li>ผลวิเคราะห์เชิงลึก</li><li>Coaching ตัวต่อตัวกับโค้ชมิว 1 ชั่วโมง</li><li>คอร์สออนไลน์ 4 บทเรียน</li></ul>
+          <p class="price"><span class="tag">Early Bird</span><b>1,890</b> บาท</p>
+          <p class="price-full">ราคาปกติ <s>2,590</s> บาท</p>
+          <span data-line="สมัครแพ็กเกจนี้ทาง LINE" data-track="cta_course" class="btn btn-dark"></span>
+        </article>
+      </div>
+      <p class="small" style="color:var(--soft);text-align:center;margin-top:18px">สมัครและชำระเงินผ่าน LINE · ยังไม่รู้ดาวของตัวเอง? <a href="quiz.html" style="color:inherit">ทำแบบประเมินฟรีก่อน</a></p>
     </div>
   </section>
 </main>
