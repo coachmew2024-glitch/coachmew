@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>คอร์สออนไลน์ · Coach Mew Mastermind</title>
+<meta name="description" content="คอร์สออนไลน์สร้าง Personal Brand สำหรับมือใหม่ ค้นหาทิศทางของตัวเอง แล้วใช้ AI ช่วยสร้างคอนเทนต์ในแบบที่เป็นคุณ">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+.ticks{margin:0;padding-left:20px;display:grid;gap:6px;color:var(--soft);font-size:15px}
+.course-price{max-width:720px;margin:0 auto;text-align:center;justify-items:center}
+.course-price .actions{width:100%;max-width:560px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="index.html" aria-label="Coach Mew Mastermind หน้าแรก">
+      <span class="logo-mark" data-icon="logo"></span>
+      <span class="logo-txt"><b>Coach Mew</b><small>MASTERMIND</small></span>
+    </a>
+    <ul class="menu" id="menu">
+      <li><a href="index.html">หน้าแรก</a></li>
+      <li><a href="index.html#coach">รู้จักโค้ชมิว</a></li>
+      <li><a href="quiz.html">ค้นหาดาวของคุณ</a></li>
+      <li><a href="index.html#coaching">Coaching</a></li>
+      <li><a href="course.html" aria-current="page">คอร์สออนไลน์</a></li>
+    </ul>
+    <button class="burger" id="burger" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="menu">☰</button>
+  </div>
+</header>
+
+<!-- รายละเอียดคอร์สทั้งหน้านี้เป็นร่างจากสไลด์ (Website Blueprint หน้า 33–34) รอข้อมูลจริงจากทีม: ชื่อคอร์ส, บทเรียน, จำนวนชั่วโมง, ราคา, รอบเรียน -->
+<p class="page wrap" id="courseLoading" style="text-align:center">กำลังโหลด...</p>
+
+<main id="courseMain" hidden>
+  <!-- 1. หัวเรื่อง -->
+  <section class="hero s-navy stars">
+    <div class="wrap">
+      <div class="hero-copy">
+        <span class="eyebrow">Online Course</span>
+        <h1>สร้างตัวตนให้ชัด<br><span>สร้างคอนเทนต์ให้เป็นคุณ</span></h1>
+        <p class="lead">คอร์สออนไลน์สำหรับมือใหม่ที่อยากค้นหาทิศทาง Personal Brand ของตัวเอง แล้วใช้ AI ช่วยคิด ช่วยทำคอนเทนต์ เรียนได้ตามจังหวะของคุณ</p>
+        <span data-line="สนใจคอร์ส ทักสอบถามทาง LINE" data-track="cta_course" class="btn btn-gold"></span>
+        <p class="meta">ยังไม่รู้ดาวของตัวเอง? <a href="quiz.html" style="color:inherit">ทำแบบประเมินฟรีก่อน</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. เหมาะกับใคร -->
+  <section class="s-off">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow th">คอร์สนี้เหมาะกับใคร</span>
+        <h2>อยากเริ่มสร้างตัวตน แต่ยังไม่รู้จะเริ่มตรงไหน</h2>
+      </div>
+      <div class="grid grid-3">
+        <article class="card c-lgold"><h3>เจ้าของธุรกิจ</h3><p>อยากให้ลูกค้าจำได้ว่าคุณต่างจากคนอื่นอย่างไร</p></article>
+        <article class="card c-lgold"><h3>คนทำงาน / Sales</h3><p>อยากเปลี่ยนความรู้และประสบการณ์ให้เป็นความน่าเชื่อถือ</p></article>
+        <article class="card c-lgold"><h3>Creator มือใหม่</h3><p>อยากเริ่มทำคอนเทนต์ในแบบของตัวเอง โดยไม่ต้องเก่ง AI มาก่อน</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. เรียนจบแล้วได้อะไร -->
+  <section class="s-navy">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow th">เรียนจบแล้วได้อะไร</span>
+        <h2>ไม่ใช่แค่ฟัง แต่ได้ผลงานของตัวเองกลับไป</h2>
+      </div>
+      <div class="grid grid-4">
+        <article class="card c-deep"><span class="num">01</span><h3>Personal Brand Profile</h3><p>รู้ว่าตัวเองอยากเป็นที่จดจำเรื่องอะไร</p></article>
+        <article class="card c-deep"><span class="num">02</span><h3>Content Plan</h3><p>เสาหลักคอนเทนต์และแผนโพสต์ที่ทำต่อได้จริง</p></article>
+        <article class="card c-deep"><span class="num">03</span><h3>AI Toolkit</h3><p>ชุดคำสั่ง AI พร้อมคู่มือ ใช้ช่วยคิดและทำงาน</p></article>
+        <article class="card c-deep"><span class="num">04</span><h3>ผลงานจริง</h3><p>ภาพและวิดีโอคอนเทนต์ที่คุณทำเองระหว่างเรียน</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. เรียนอะไรบ้าง -->
+  <section class="s-lgold">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow th">เรียนอะไรบ้าง</span>
+        <h2>3 ช่วง จาก<span style="white-space:nowrap">รู้จักตัวเอง</span> สู่การโพสต์จริง</h2>
+      </div>
+      <div class="grid grid-3">
+        <article class="card c-off">
+          <span class="num">PART 1</span><h3>Discover → Plan</h3>
+          <ul class="ticks"><li>เข้าใจดาวประจำตัวและจุดแข็งของคุณ</li><li>รู้จักกลุ่มเป้าหมาย</li><li>เลือกแนวทางแบรนด์และแพลตฟอร์ม</li></ul>
+        </article>
+        <article class="card c-off">
+          <span class="num">PART 2</span><h3>Create → Produce</h3>
+          <ul class="ticks"><li>ใช้ AI ช่วยคิดและร่างคอนเทนต์</li><li>ทำภาพประกอบและกราฟิก</li><li>ตัดต่อวิดีโอด้วย AI</li></ul>
+        </article>
+        <article class="card c-off">
+          <span class="num">PART 3</span><h3>Present → Grow</h3>
+          <ul class="ticks"><li>เทคนิคออกหน้ากล้อง</li><li>วางแผนโพสต์ต่อเนื่อง</li><li>ทดลอง วัดผล และปรับต่อ</li></ul>
+        </article>
+      </div>
+      <p class="lead" style="margin-top:18px;color:var(--brand-deep-navy)">ทุกช่วงมี Workbook และ Action Plan ให้ลงมือทำตามได้ทันที</p>
+    </div>
+  </section>
+
+  <!-- 5. ราคาและการสมัคร (ราคายังไม่ล็อก) -->
+  <section class="s-navy stars">
+    <div class="wrap">
+      <div class="sec-head course-price">
+        <span class="eyebrow th">ราคาและการสมัคร</span>
+        <h2>เปิดรับสมัครเร็ว ๆ นี้</h2>
+        <p class="lead">ราคา รอบเรียน และรายละเอียดการสมัคร จะแจ้งให้ทราบเร็ว ๆ นี้ ทักมาสอบถามหรือจองสิทธิ์ก่อนได้ทาง LINE</p>
+        <div class="actions">
+          <span data-line="สอบถาม / จองสิทธิ์ทาง LINE" data-track="cta_course" class="btn btn-gold"></span>
+          <a class="btn btn-line" href="quiz.html">ทำแบบประเมินฟรี</a>
+        </div>
+        <p class="small" style="color:var(--soft)">ซื้อคอร์สได้โดยไม่ต้องทำ Coaching · ทั้งสองทางเลือกแยกจากกัน</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span class="slogan">เพื่อนร่วมทางในการสร้างตัวตน</span>
+    <ul>
+      <li><a href="privacy.html">Privacy Policy</a></li>
+      <li><a href="terms.html">Terms</a></li>
+    </ul>
+    <span>© 2026 Coach Mew Mastermind</span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js" integrity="sha384-TcHRA3zBbn+Lexh5n+Oil4guNPOS3rjNDpGRAN46u/s/mB2IZ50ceC6TYDU2yvgK" crossorigin="anonymous"></script>
+<script src="cosmic.js"></script>
+<script src="auth.js"></script>
+<script>
+// The course page needs an account (free): signed-out visitors go to the login page, then come back here
+(async function(){
+  await CosmicAuth.requireMember('course.html');
+  document.getElementById('courseLoading').remove();
+  document.getElementById('courseMain').hidden = false;
+})();
+</script>
+</body>
+</html>

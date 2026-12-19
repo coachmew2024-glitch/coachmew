@@ -6,7 +6,9 @@
   // ===== Settings you may need to change =====
   const CONFIG = {
     // ลิงก์ LINE OA ของโค้ชมิว เช่น 'https://lin.ee/xxxxxxx' — ถ้าเว้นว่าง ปุ่ม LINE จะขึ้นว่า "เร็ว ๆ นี้" และกดไม่ได้
-    LINE_URL: '',
+    LINE_URL: 'https://lin.ee/xhaRjiK',
+    // ที่อยู่เว็บจริง (ใช้กับปุ่มแชร์ LINE / Facebook และคัดลอกลิงก์) — ถ้าย้ายโดเมน แก้ที่นี่ และแก้ og:url / og:image ใน index.html, quiz.html ด้วย
+    SITE_URL: 'https://coachmew2024-glitch.github.io/coachmew/',
     SUPABASE_URL: 'https://xkbhhtauzqgvryeocmiz.supabase.co',
     SUPABASE_KEY: 'sb_publishable_14U9zriQnKcTb7PSA97zMQ_g1DuzDy-',   // publishable key (ปลอดภัยที่จะอยู่ในหน้าเว็บ)
     DATA_URL: 'data/cosmic-identity.json',

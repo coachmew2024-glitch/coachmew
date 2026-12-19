@@ -5,6 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cosmic Identity · Coach Mew Mastermind</title>
 <meta name="description" content="ทุกคนมีแสงในแบบของตัวเอง แล้วคุณล่ะ มีพลังของดวงดาวแบบไหน? 16 คำถาม ประมาณ 4–6 นาที ผลฟรีทันที">
+<!-- ภาพตัวอย่างตอนแปะลิงก์ใน LINE / Facebook (ต้องเป็นที่อยู่เต็ม) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Coach Mew Mastermind">
+<meta property="og:locale" content="th_TH">
+<meta property="og:url" content="https://coachmew2024-glitch.github.io/coachmew/quiz.html">
+<meta property="og:title" content="Cosmic Identity · คุณเป็นดวงดาวแบบไหน?">
+<meta property="og:description" content="ทุกคนมีแสงในแบบของตัวเอง ค้นพบดาวประจำตัวของคุณ ทำแบบประเมินฟรี 16 คำถาม ไม่มีถูกหรือผิด">
+<meta property="og:image" content="https://coachmew2024-glitch.github.io/coachmew/images/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cosmic Identity — คุณเป็นดวงดาวแบบไหน? ทำแบบประเมินฟรี 16 คำถาม">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap">
@@ -368,12 +380,14 @@
           <div class="actions">
             <button type="button" class="btn btn-dark" id="share">แชร์ดวงดาวของฉัน</button>
             <button type="button" class="btn btn-line" id="pdf">ดาวน์โหลดผลลัพธ์ PDF</button>
+            <a class="btn btn-line" id="shareLine" href="https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(quizUrl('line'))}" target="_blank" rel="noopener">แชร์ลง LINE</a>
+            <a class="btn btn-line" id="shareFb" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(quizUrl('facebook'))}" target="_blank" rel="noopener">แชร์ลง Facebook</a>
             <button type="button" class="btn btn-line" id="copy">คัดลอกลิงก์แบบทดสอบ</button>
             <button type="button" class="btn btn-line" id="retake">ทำแบบประเมินใหม่</button>
           </div>
           <div class="actions" style="margin-top:6px">
             ${Cosmic.lineButton('จองคิว Personal Brand Coaching', 'btn-dark', 'cta_coaching')}
-            ${Cosmic.lineButton('ดูคอร์สสร้าง Personal Brand', 'btn-line', 'cta_course')}
+            <a class="btn btn-line" href="course.html" target="_blank" rel="noopener" data-track="cta_course">ดูคอร์สสร้าง Personal Brand</a>
           </div>
         </section>
 
@@ -396,6 +410,9 @@
     document.getElementById('share').onclick = ()=>{ track('share'); shareCard(code); };
     document.getElementById('pdf').onclick = ()=>{ if(needMember('pdf')) return; track('pdf'); printResult(); };
     document.getElementById('copy').onclick = copyLink;
+    // LINE / Facebook links: counted as 'share' (the table allows no new event names); the link's utm_source tells visits apart
+    document.getElementById('shareLine').onclick = ()=>track('share');
+    document.getElementById('shareFb').onclick = ()=>track('share');
     document.getElementById('retake').onclick = ()=>{ if(VIEW){ VIEW = null; cleanUrl(); } S = fresh(); Cosmic.newSession(); go(0); };
     app.querySelectorAll('a[data-track]').forEach(a=>a.addEventListener('click', ()=>track(a.dataset.track)));
   }
@@ -408,8 +425,14 @@
     window.print();
   }
 
+  // The quiz's public address (the real site, also from the trial files). source → utm tag, so visits from each share show in the stats.
+  function quizUrl(source){
+    const base = Cosmic.CONFIG.SITE_URL || (location.origin + location.pathname.replace(/[^/]*$/, ''));
+    return base + 'quiz.html' + (source ? `?utm_source=${source}&utm_medium=share` : '');
+  }
+
   async function copyLink(){
-    const url = location.origin + location.pathname;
+    const url = quizUrl();
     track('copy_link');
     try{ await navigator.clipboard.writeText(url); Cosmic.toast('คัดลอกลิงก์แล้ว'); }
     catch(e){ window.prompt('คัดลอกลิงก์นี้', url); }

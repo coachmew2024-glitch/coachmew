@@ -11,7 +11,7 @@
   const abs = p => new URL(p, here).href;
 
   // Only pages of this site may be used as "go back to" targets (blocks open redirects)
-  const PAGES = ['index.html', 'quiz.html', 'account.html', 'admin.html'];
+  const PAGES = ['index.html', 'quiz.html', 'course.html', 'account.html', 'admin.html'];
   function safeNext(n){
     if(!n) return '';
     const page = String(n).split(/[?#]/)[0];
@@ -193,16 +193,7 @@
   const fmtDate = (iso, time = true) => iso ? new Date(iso).toLocaleString('th-TH', time ? {dateStyle:'medium', timeStyle:'short'} : {dateStyle:'medium'}) : '–';
   const typeNames = (data, codes) => String(codes || '').split('').filter(c => data.types[c]).map(c => data.types[c].display_name).join(' + ') || '–';
 
-  // Course buttons need an account (free): signed-out visitors go to the login page first, then come back
-  let memberNow = null;
-  ready().then(s => { memberNow = s.member; });
-  document.addEventListener('click', e => {
-    const a = e.target.closest && e.target.closest('a[data-track="cta_course"]');
-    if(!a || memberNow) return;
-    e.preventDefault(); e.stopImmediatePropagation();
-    const page = location.pathname.split('/').pop() || 'index.html';
-    location.href = loginUrl(page === 'quiz.html' ? 'quiz.html?after=course' : page === 'index.html' ? 'index.html#course' : page);
-  }, true);
+  // Course buttons open course.html in a new tab; that page asks signed-out visitors to log in (free), then comes back to it
 
   document.addEventListener('DOMContentLoaded', () => { if(TRIAL && window.CosmicMock) window.CosmicMock.bar(api); renderNav(); });
   if(api && api.onChange) api.onChange(ev => { if(ev === 'SIGNED_OUT'){ ready(true); renderNav(); } });   // signed out in another tab
